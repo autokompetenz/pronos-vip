@@ -80,6 +80,18 @@ const FAQ = [
     q: 'Puis-je suivre l’évolution des paris ?',
     a: 'Oui, vous conservez l’accès à votre compte et suivez l’historique des paris en direct.',
   },
+  {
+    q: 'Que sont les pronos VIP inclus dans le compte russe ?',
+    a: 'Ce sont des coupons et des pronos VIP envoyés chaque jour sur votre espace, en complément de l’accès aux cotes russes et à votre devise choisie.',
+  },
+  {
+    q: 'Qu’est-ce qu’un compte FIFA ?',
+    a: 'Un compte FIFA désigne ici votre compte 1xBet russe utilisé pour suivre les pronos FIFA et placer vos paris sur ces rencontres. Il bénéficie du même encodage, du VPN intégré et des pronos VIP quotidiens.',
+  },
+  {
+    q: 'Les matchs FIFA sont-ils truqués ?',
+    a: 'Non. Aucun match n’est truqué et aucun résultat n’est garanti. Méfiez-vous des offres de « match truqué de FIFA » : il s’agit d’arnaques. Nous proposons uniquement des pronos VIP et une analyse sportive transparente, sans promesse de résultat.',
+  },
 ]
 
 const HERO_POINTS = ['Dès 10 000 FCFA', '25 % seulement si gain', 'Retrait 5–10 min']
@@ -99,7 +111,7 @@ export default function GestionCompte() {
               as="h1"
               eyebrow="Service VIP clé en main"
               title="Gestion de compte 1xBet"
-              sub="Confiez votre compte à des experts qui sélectionnent les meilleures opportunités et gèrent votre bankroll. Commission de 25 % uniquement si vous gagnez."
+              sub="Notre gestion 1xbet confie votre compte à des experts qui sélectionnent les meilleures opportunités et gèrent votre bankroll. Commission de 25 % uniquement si vous gagnez."
             />
           </Reveal>
 

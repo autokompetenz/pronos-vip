@@ -62,9 +62,10 @@ export default function Home() {
             </h1>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-600 text-pretty sm:mt-5 sm:text-lg">
-              Découvrez la puissance d’un compte de pari encodé pour les championnats russes et
+              Découvrez la puissance d’un compte russe 1xBet encodé pour les championnats russes et
               confiez votre capital à nos traders experts, avec une commission uniquement sur les
-              gains. Chaque membre reçoit également des pronos VIP et des coupons quotidiens.
+              gains. Chaque membre reçoit également des pronos VIP et des coupons quotidiens pour
+              ses paris FIFA et sportifs.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">

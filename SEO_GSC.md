@@ -78,6 +78,23 @@ dans le `<head>` de toutes les pages, y compris après navigation interne.
 5. Optionnel : importe la propriété dans **Bing Webmaster Tools** pour accélérer
    l'indexation sur Bing.
 
+## Mots-clés ciblés
+
+| Mot-clé | Page cible | Où il est intégré |
+| --- | --- | --- |
+| Compte russe | `/` | titre, description, JSON-LD Service, paragraphe d'accroche |
+| Compte 1xbet russe | `/` | titre, description, H1, JSON-LD Service |
+| 1xbet russe | `/` | titre, description, H1, contenu visible |
+| Compte fifa | `/accueil` | description, FAQ, badge « Compte FIFA / pronos », accroche |
+| Gestion de compte 1xbet | `/gestion-de-compte` | titre, description, H1, JSON-LD Service |
+| Gestion 1xbet | `/gestion-de-compte` | titre, description, sous-titre, JSON-LD Service |
+| Match truqué de fifa | `/gestion-de-compte` | FAQ de désinformation uniquement (aucune promesse de match truqué) |
+
+La balise `<meta name="keywords">` n'est plus utilisée par Google : les mots-clés
+sont intégrés dans les titres, descriptions, contenus visibles et données
+structurées. La FAQ de `/gestion-de-compte` et le JSON-LD `FAQPage` contiennent
+exactement les mêmes questions.
+
 ## Ce qu'il me faut de ta part
 
 - Le code/la valeur de vérification Google (selon la méthode choisie)

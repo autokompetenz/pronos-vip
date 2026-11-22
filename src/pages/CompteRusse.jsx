@@ -88,7 +88,13 @@ const DIFFERENCES = [
   },
 ]
 
-const HERO_POINTS = ['Encodage complet', 'VPN inclus', 'Devise au choix', 'Pronos VIP inclus']
+const HERO_POINTS = [
+  'Encodage complet',
+  'VPN inclus',
+  'Devise au choix',
+  'Pronos VIP inclus',
+  'Compte FIFA / pronos',
+]
 
 export default function CompteRusse() {
 
@@ -113,9 +119,9 @@ export default function CompteRusse() {
               </h1>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-600 text-pretty sm:mt-5 sm:text-lg">
-                Un compte exclusif configuré pour la Russie avec encodage, VPN intégré et accès
-                complet aux championnats russes. Choisissez votre devise et pariez sans les
-                restrictions habituelles.
+                Un compte russe 1xBet exclusif, configuré pour la Russie avec encodage, VPN intégré
+                et accès complet aux championnats russes. Choisissez votre devise, suivez vos pronos
+                FIFA et pariez sans les restrictions habituelles.
               </p>
 
               <div className="mt-6 sm:mt-8">

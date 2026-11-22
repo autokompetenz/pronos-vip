@@ -40,6 +40,14 @@ export const FAQ = [
     q: 'Que sont les pronos VIP inclus dans le compte russe ?',
     a: 'Ce sont des coupons et des pronos VIP envoyés chaque jour sur votre espace, en complément de l’accès aux cotes russes et à votre devise choisie.',
   },
+  {
+    q: 'Qu’est-ce qu’un compte FIFA ?',
+    a: 'Un compte FIFA désigne ici votre compte 1xBet russe utilisé pour suivre les pronos FIFA et placer vos paris sur ces rencontres. Il bénéficie du même encodage, du VPN intégré et des pronos VIP quotidiens.',
+  },
+  {
+    q: 'Les matchs FIFA sont-ils truqués ?',
+    a: 'Non. Aucun match n’est truqué et aucun résultat n’est garanti. Méfiez-vous des offres de « match truqué de FIFA » : il s’agit d’arnaques. Nous proposons uniquement des pronos VIP et une analyse sportive transparente, sans promesse de résultat.',
+  },
 ]
 
 /** Normalise le domaine (sans slash final, avec protocole). */
@@ -123,10 +131,10 @@ function service(siteUrl) {
     {
       '@type': 'Service',
       '@id': `${siteUrl}/#compte-russe`,
-      name: 'Compte de pari 1xBet Russe',
-      serviceType: 'Création de compte de pari configuré pour la Russie',
+      name: 'Compte russe 1xBet — compte 1xBet Russe',
+      serviceType: 'Création de compte de pari russe, compte FIFA pour les pronos sportifs',
       description:
-        'Création d’un compte 1xBet Russe authentique avec encodage, VPN intégré, drapeau russe sur le profil, accès aux cotes russes exclusives et pronos VIP quotidiens.',
+        'Création d’un compte 1xBet Russe authentique avec encodage, VPN intégré, drapeau russe sur le profil, accès aux cotes russes, compte FIFA pour les pronos et pronos VIP quotidiens.',
       provider: { '@id': `${siteUrl}/#organization` },
       areaServed: 'Afrique de l’Ouest',
       inLanguage: 'fr',
@@ -134,10 +142,10 @@ function service(siteUrl) {
     {
       '@type': 'Service',
       '@id': `${siteUrl}/#gestion-de-compte`,
-      name: 'Gestion de compte 1xBet',
-      serviceType: 'Gestion de bankroll et sélection de paris sportifs',
+      name: 'Gestion de compte 1xBet — gestion 1xbet',
+      serviceType: 'Gestion de bankroll 1xbet et sélection de pronos VIP',
       description:
-        'Gestion de compte 1xBet par des traders : objectif défini avec le client, suivi transparent et commission de 25 % uniquement sur les bénéfices nets.',
+        'Gestion de compte 1xBet et gestion 1xbet par des traders : objectif défini avec le client, pronos VIP quotidiens, suivi transparent et commission de 25 % uniquement sur les bénéfices nets.',
       provider: { '@id': `${siteUrl}/#organization` },
       areaServed: 'Afrique de l’Ouest',
       inLanguage: 'fr',
@@ -163,18 +171,18 @@ function faqPage() {
 export const ROUTES = {
   '/': {
     label: 'Compte russe',
-    title: 'Compte 1xBet Russe & pronos VIP | Accompagnement 1xBet',
+    title: 'Compte 1xBet Russe : compte russe, VPN & pronos VIP',
     description:
-      'Compte 1xBet Russe authentique : encodage, VPN inclus, cotes russes exclusives et pronos VIP quotidiens. Retraits Mobile Money, devise XOF ou EUR, dès 10 000 FCFA.',
+      'Compte 1xBet Russe et compte russe authentique : encodage, VPN inclus, cotes russes et pronos VIP quotidiens. Gestion de compte 1xBet, retraits Mobile Money et devise au choix dès 10 000 FCFA.',
     priority: '1.0',
     changefreq: 'weekly',
     graph: (siteUrl) => [...service(siteUrl)],
   },
   '/accueil': {
     label: 'Présentation',
-    title: 'Compte 1xBet Russe, gestion VIP & pronos VIP | Présentation',
+    title: 'Compte russe, compte 1xBet russe & gestion 1xbet | Présentation',
     description:
-      'Découvrez nos deux services : compte 1xBet Russe encodé avec pronos VIP quotidiens et gestion de compte par nos traders. Dès 10 000 FCFA, 25 % de commission uniquement sur les gains.',
+      'Nos services : compte russe 1xBet encodé avec pronos VIP et compte FIFA pour les paris sur FIFA, ou gestion de compte 1xBet par nos traders. Dès 10 000 FCFA, 25 % de commission uniquement sur les gains.',
     priority: '0.9',
     changefreq: 'weekly',
     graph: (siteUrl) => [
@@ -187,9 +195,9 @@ export const ROUTES = {
   },
   '/gestion-de-compte': {
     label: 'Gestion de compte',
-    title: 'Gestion de compte 1xBet & pronos VIP | 25 % sur les gains',
+    title: 'Gestion de compte 1xBet & gestion 1xbet | 25 % sur les gains',
     description:
-      'Gestion de compte 1xBet par des traders : objectif défini, pronos VIP quotidiens, retrait Mobile Money en 5 à 10 min et 25 % de commission uniquement sur les gains nets.',
+      'Gestion de compte 1xBet et gestion 1xbet par nos traders : objectif défini, pronos VIP quotidiens, retrait Mobile Money en 5 à 10 min et 25 % de commission uniquement sur les gains nets.',
     priority: '0.9',
     changefreq: 'weekly',
     graph: (siteUrl) => [
