@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  SITE_URL = "https://compte1xbetrusse.com"
+
+# Les pages sont pré-rendues : pas de fallback SPA global.
+# Les routes inconnues servent dist/404.html avec un statut 404.

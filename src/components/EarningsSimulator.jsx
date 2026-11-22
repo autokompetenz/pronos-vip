@@ -14,8 +14,12 @@ export default function EarningsSimulator() {
   const profit = selected.target - selected.deposit
   const commission = profit * 0.25
   const netEarnings = profit - commission
-  const formatMoney = (n) => new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' FCFA'
-  const formatShort = (n) => new Intl.NumberFormat('fr-FR').format(Math.round(n)) + ' F'
+  // Espaces normalisés : le rendu serveur (Node) et le navigateur doivent
+  // produire exactement la même chaîne pour une hydratation sans écart.
+  const formatNumber = (n) =>
+    new Intl.NumberFormat('fr-FR').format(Math.round(n)).replace(/[\u202f\u00a0]/g, ' ')
+  const formatMoney = (n) => `${formatNumber(n)} FCFA`
+  const formatShort = (n) => `${formatNumber(n)} F`
 
   return (
     <div className="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-card">

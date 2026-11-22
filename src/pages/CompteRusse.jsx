@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import CtaButtons, {
   TELEGRAM,
   TELEGRAM_TEXT,
@@ -14,6 +13,8 @@ const RUSSIAN_PROOFS = [
     currency: 'XOF (Franc CFA)',
     balance: '952 900.0 F',
     src: '/images/compte-russe-yao.jpg',
+    width: 611,
+    height: 1024,
     tag: 'Devise FCFA',
   },
   {
@@ -21,6 +22,8 @@ const RUSSIAN_PROOFS = [
     currency: 'EUR (€)',
     balance: '7 350.0 €',
     src: '/images/compte-russe-guillaume.jpg',
+    width: 605,
+    height: 1024,
     tag: 'Devise Euro',
   },
   {
@@ -28,6 +31,8 @@ const RUSSIAN_PROOFS = [
     currency: 'EUR (€)',
     balance: '3 692.0 €',
     src: '/images/compte-russe-amra.jpg',
+    width: 612,
+    height: 1024,
     tag: 'Devise Euro',
   },
   {
@@ -35,6 +40,8 @@ const RUSSIAN_PROOFS = [
     currency: 'XOF / Russe',
     balance: 'Compte Encodé',
     src: '/images/compte-russe-yao-2.jpg',
+    width: 611,
+    height: 1024,
     tag: 'VPN & Encodage',
   },
 ]
@@ -76,17 +83,14 @@ const DIFFERENCES = [
       'Accès aux championnats russes exclusifs à très fortes cotes',
       'Aucune restriction sur les montants de retrait',
       'Choix libre de votre devise (XOF, EUR, USD)',
-      'Coupons et codes envoyés chaque jour sur votre espace',
+      'Pronos VIP et coupons envoyés chaque jour sur votre espace',
     ],
   },
 ]
 
-const HERO_POINTS = ['Encodage complet', 'VPN inclus', 'Devise au choix']
+const HERO_POINTS = ['Encodage complet', 'VPN inclus', 'Devise au choix', 'Pronos VIP inclus']
 
 export default function CompteRusse() {
-  useEffect(() => {
-    document.title = 'COMPTE 1XBET RUSSE — Espace Privé & Cotes Russes'
-  }, [])
 
   return (
     <>
@@ -184,6 +188,8 @@ export default function CompteRusse() {
                     <img
                       src={proof.src}
                       alt={`Compte Russe 1xBet - ${proof.name}`}
+                      width={proof.width}
+                      height={proof.height}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                       loading="lazy"
                       decoding="async"

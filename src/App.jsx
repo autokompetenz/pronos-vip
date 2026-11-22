@@ -4,9 +4,11 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import BottomCta from './components/BottomCta.jsx'
 import FloatingContact from './components/FloatingContact.jsx'
+import Seo from './components/Seo.jsx'
 import Home from './pages/Home.jsx'
 import GestionCompte from './pages/GestionCompte.jsx'
 import CompteRusse from './pages/CompteRusse.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
@@ -26,7 +28,11 @@ function ScrollManager() {
   return null
 }
 
-export default function App() {
+/**
+ * Coquille de l'application, sans routeur : elle est montée soit dans
+ * BrowserRouter (navigateur), soit dans StaticRouter (rendu statique au build).
+ */
+export function AppShell() {
   const progressRef = useRef(null)
 
   useEffect(() => {
@@ -44,7 +50,8 @@ export default function App() {
   }, [])
 
   return (
-    <BrowserRouter>
+    <>
+      <Seo />
       <ScrollManager />
       <div className="min-h-[100dvh] bg-white pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] sm:pb-0">
         <a
@@ -67,7 +74,7 @@ export default function App() {
             <Route path="/accueil" element={<Home />} />
             <Route path="/gestion-de-compte" element={<GestionCompte />} />
             <Route path="/compte-russe" element={<Navigate to="/" replace />} />
-            <Route path="*" element={<CompteRusse />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
 
@@ -75,6 +82,14 @@ export default function App() {
         <BottomCta />
         <FloatingContact />
       </div>
+    </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   )
 }

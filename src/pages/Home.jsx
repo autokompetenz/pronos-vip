@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { TELEGRAM, PHONE, PHONE_HREF, WHATSAPP } from '../components/CtaButtons.jsx'
 import { Reveal, SectionHead } from '../components/ui.jsx'
@@ -38,9 +37,6 @@ const SERVICES = [
 ]
 
 export default function Home() {
-  useEffect(() => {
-    document.title = 'COMPTE 1XBET RUSSE — Accueil'
-  }, [])
 
   return (
     <>
@@ -68,7 +64,7 @@ export default function Home() {
             <p className="mt-4 text-sm leading-relaxed text-slate-600 text-pretty sm:mt-5 sm:text-lg">
               Découvrez la puissance d’un compte de pari encodé pour les championnats russes et
               confiez votre capital à nos traders experts, avec une commission uniquement sur les
-              gains.
+              gains. Chaque membre reçoit également des pronos VIP et des coupons quotidiens.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">

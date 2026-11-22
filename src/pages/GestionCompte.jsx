@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import CtaButtons, { TELEGRAM, PHONE, PHONE_HREF, WHATSAPP } from '../components/CtaButtons.jsx'
 import EarningsSimulator from '../components/EarningsSimulator.jsx'
 import ProofsCarousel from '../components/ProofsCarousel.jsx'
@@ -86,9 +85,6 @@ const FAQ = [
 const HERO_POINTS = ['Dès 10 000 FCFA', '25 % seulement si gain', 'Retrait 5–10 min']
 
 export default function GestionCompte() {
-  useEffect(() => {
-    document.title = 'Gestion de Compte 1xBet — Service VIP'
-  }, [])
 
   return (
     <>
