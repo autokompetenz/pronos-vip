@@ -22,12 +22,14 @@ const ssrDir = path.join(root, '.ssr')
 
 const siteUrl = resolveSiteUrl(process.env.SITE_URL || process.env.VITE_SITE_URL || DEFAULT_SITE_URL)
 const verificationCode = String(process.env.GSC_VERIFICATION_CODE || '').trim()
+// BUILD_MODE=development permet d’obtenir les messages React détaillés.
+const buildMode = process.env.BUILD_MODE === 'development' ? 'development' : 'production'
 
 // Le client et le serveur doivent résoudre le même domaine.
 process.env.VITE_SITE_URL = siteUrl
 process.env.VITE_GSC_VERIFICATION_CODE = verificationCode
 
-const ROUTE_PATHS = ['/', '/accueil', '/gestion-de-compte']
+const ROUTE_PATHS = Object.keys(ROUTES)
 const NOT_FOUND_PATH = '/404'
 
 function injectPage(template, routePath, appHtml) {
@@ -101,14 +103,22 @@ async function main() {
   console.log('▸ Build client')
   await build({
     root,
+    mode: buildMode,
     logLevel: 'warn',
+    ...(buildMode === 'development'
+      ? { define: { 'process.env.NODE_ENV': JSON.stringify('development') } }
+      : {}),
     build: { outDir: 'dist', emptyOutDir: true },
   })
 
   console.log('▸ Build SSR')
   await build({
     root,
+    mode: buildMode,
     logLevel: 'warn',
+    ...(buildMode === 'development'
+      ? { define: { 'process.env.NODE_ENV': JSON.stringify('development') } }
+      : {}),
     build: {
       ssr: 'src/entry-server.jsx',
       outDir: '.ssr',

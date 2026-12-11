@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { TELEGRAM } from './CtaButtons.jsx'
+import { OFFER, TELEGRAM } from '../config.js'
 
 const NAV = [
-  { href: '/', label: 'Compte russe' },
-  { href: '/accueil', label: 'Présentation' },
-  { href: '/gestion-de-compte', label: 'Gestion de compte' },
-  { href: '/gestion-de-compte#marche', label: 'Comment ça marche' },
-  { href: '/gestion-de-compte#conditions', label: 'Tarifs' },
-  { href: '/gestion-de-compte#preuves', label: 'Résultats', desktop: false },
-  { href: '/gestion-de-compte#faq', label: 'FAQ' },
+  { href: '/', label: 'Accueil' },
+  { href: '/abonnement-pronostics', label: 'Abonnement' },
+  { href: '/compte-russe', label: 'Guide compte russe' },
+  { href: '/a-propos', label: 'À propos' },
+  { href: '/jeu-responsable', label: 'Jeu responsable', desktop: false },
 ]
 
 export default function Header() {
@@ -30,10 +28,15 @@ export default function Header() {
 
   const close = () => setOpen(false)
 
+  // Normalise le chemin (sans slash final) pour que le rendu serveur et
+  // l'hydratation client calculent toujours le même lien actif.
+  const currentPath = pathname === '/' ? '/' : String(pathname).replace(/\/+$/, '')
+
   const isActive = (href) => {
     const [path, targetHash] = href.split('#')
-    if (targetHash) return pathname === path && hash === `#${targetHash}`
-    return pathname === path && !hash
+    const targetPath = path === '/' ? '/' : path.replace(/\/+$/, '')
+    if (targetHash) return currentPath === targetPath && hash === `#${targetHash}`
+    return currentPath === targetPath && !hash
   }
 
   return (
@@ -54,10 +57,6 @@ export default function Header() {
           />
           <span className="truncate text-[13px] font-black tracking-tight text-slate-900 min-[380px]:text-sm sm:text-base">
             COMPTE <span className="text-brand-dark">1XBET RUSSE</span>
-          </span>
-          <span className="ml-1 hidden items-center gap-1.5 rounded-full bg-success-light px-2 py-0.5 text-[11px] font-bold text-success-text xl:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" />
-            Live
           </span>
         </Link>
 
@@ -85,7 +84,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Rejoindre le VIP
+            S’abonner — {OFFER.short}
           </a>
         </nav>
 
@@ -150,7 +149,7 @@ export default function Header() {
               rel="noopener noreferrer"
               onClick={close}
             >
-              Rejoindre le VIP
+              S’abonner — {OFFER.short}
             </a>
           </div>
         </nav>

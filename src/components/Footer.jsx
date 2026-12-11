@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { TELEGRAM, TELEGRAM_TEXT, PHONE, PHONE_HREF } from './CtaButtons.jsx'
+import { TELEGRAM, TELEGRAM_TEXT, PHONE, PHONE_HREF, LEGAL } from '../config.js'
 
 export default function Footer() {
   return (
@@ -18,12 +18,12 @@ export default function Footer() {
               COMPTE <span className="text-brand-dark">1XBET RUSSE</span>
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-600">
-              Analyses sportives et accompagnement VIP pour gérer votre expérience de pari, dans la
-              transparence et le respect des règles du jeu.
+              Analyses sportives et pronostics par abonnement. Vous gardez le contrôle de votre
+              compte et de vos mises.
             </p>
             <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              Assistance 7j/7
+              Contact 7j/7
             </p>
           </div>
 
@@ -34,12 +34,10 @@ export default function Footer() {
               aria-label="Pied de page"
             >
               <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/">Accueil</Link>
-              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/accueil">Présentation</Link>
-              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/gestion-de-compte">Gestion de compte</Link>
-              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/gestion-de-compte#marche">Comment ça marche</Link>
-              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/gestion-de-compte#conditions">Tarifs</Link>
-              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/gestion-de-compte#preuves">Résultats</Link>
-              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/gestion-de-compte#faq">FAQ</Link>
+              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/abonnement-pronostics">Abonnement</Link>
+              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/compte-russe">Guide compte russe</Link>
+              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/a-propos">À propos</Link>
+              <Link className="inline-flex min-h-[36px] items-center text-sm text-slate-600 hover:text-brand-dark" to="/jeu-responsable">Jeu responsable</Link>
             </nav>
           </div>
 
@@ -56,24 +54,41 @@ export default function Footer() {
                 {PHONE}
               </a>
               <br />
-              Code promo&nbsp;: <strong className="text-slate-900">AMES1X</strong>
+              Email&nbsp;: <span className="text-slate-700">{LEGAL.email}</span>
             </p>
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 sm:text-xs">
-              <li>Mentions légales</li>
+              <li>
+                <Link className="hover:text-brand-dark hover:underline" to="/mentions-legales">
+                  Mentions légales
+                </Link>
+              </li>
               <li aria-hidden="true">·</li>
-              <li>Confidentialité</li>
+              <li>
+                <Link className="hover:text-brand-dark hover:underline" to="/confidentialite">
+                  Confidentialité
+                </Link>
+              </li>
               <li aria-hidden="true">·</li>
-              <li>Conditions</li>
+              <li>
+                <Link className="hover:text-brand-dark hover:underline" to="/cgv">
+                  CGV
+                </Link>
+              </li>
               <li aria-hidden="true">·</li>
-              <li>Jeu responsable</li>
+              <li>
+                <Link className="hover:text-brand-dark hover:underline" to="/jeu-responsable">
+                  Jeu responsable
+                </Link>
+              </li>
             </ul>
           </div>
         </div>
 
         <div className="mt-8 border-t border-slate-200 pt-5 sm:mt-10 sm:pt-6">
           <p className="text-[11px] leading-relaxed text-slate-500 sm:text-xs">
-            18+ · Jouez responsable. Les paris sportifs comportent des risques et peuvent mener à
-            l’addiction. Les performances passées ne garantissent pas les résultats futurs.
+            18+ · Jouez responsable. Les paris sportifs comportent des risques de perte et
+            d’addiction. Les performances passées ne garantissent pas les résultats futurs. Aucun
+            résultat n’est garanti.
           </p>
           <p className="mt-2 text-[11px] text-slate-500 sm:text-xs">
             Copyright © 2026 <Link className="font-semibold hover:text-brand-dark" to="/">COMPTE 1XBET RUSSE</Link>. Tous droits réservés.

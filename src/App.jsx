@@ -6,8 +6,10 @@ import BottomCta from './components/BottomCta.jsx'
 import FloatingContact from './components/FloatingContact.jsx'
 import Seo from './components/Seo.jsx'
 import Home from './pages/Home.jsx'
-import GestionCompte from './pages/GestionCompte.jsx'
+import Abonnement from './pages/Abonnement.jsx'
 import CompteRusse from './pages/CompteRusse.jsx'
+import Presentation from './pages/Presentation.jsx'
+import { MentionsLegales, Confidentialite, CGV, JeuResponsable } from './pages/LegalPages.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 function ScrollManager() {
@@ -70,10 +72,19 @@ export function AppShell() {
 
         <main id="contenu">
           <Routes>
-            <Route path="/" element={<CompteRusse />} />
-            <Route path="/accueil" element={<Home />} />
-            <Route path="/gestion-de-compte" element={<GestionCompte />} />
-            <Route path="/compte-russe" element={<Navigate to="/" replace />} />
+            <Route path="/" element={<Home />} />
+            <Route path="/abonnement-pronostics" element={<Abonnement />} />
+            <Route path="/compte-russe" element={<CompteRusse />} />
+            <Route path="/a-propos" element={<Presentation />} />
+            <Route path="/mentions-legales" element={<MentionsLegales />} />
+            <Route path="/confidentialite" element={<Confidentialite />} />
+            <Route path="/cgv" element={<CGV />} />
+            <Route path="/jeu-responsable" element={<JeuResponsable />} />
+            <Route
+              path="/gestion-de-compte"
+              element={<Navigate to="/abonnement-pronostics" replace />}
+            />
+            <Route path="/accueil" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

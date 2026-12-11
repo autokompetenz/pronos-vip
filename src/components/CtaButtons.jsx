@@ -1,8 +1,6 @@
-export const TELEGRAM = 'https://t.me/pronosfifa_bet'
-export const TELEGRAM_TEXT = '@pronosfifa_bet'
-export const PHONE = '+1 (971) 865-9629'
-export const PHONE_HREF = 'tel:+19718659629'
-export const WHATSAPP = 'https://wa.me/19718659629'
+import { OFFER, PHONE, PHONE_HREF, TELEGRAM, TELEGRAM_TEXT, WHATSAPP } from '../config.js'
+
+export { PHONE, PHONE_HREF, TELEGRAM, TELEGRAM_TEXT, WHATSAPP }
 
 export default function CtaButtons({ secondary = false }) {
   return (
@@ -13,7 +11,7 @@ export default function CtaButtons({ secondary = false }) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Rejoindre le VIP
+        S’abonner — {OFFER.short}
         <span aria-hidden="true">→</span>
       </a>
       {secondary && (
@@ -23,7 +21,7 @@ export default function CtaButtons({ secondary = false }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          WhatsApp
+          Poser une question
         </a>
       )}
     </div>

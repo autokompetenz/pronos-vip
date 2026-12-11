@@ -1,4 +1,4 @@
-import { TELEGRAM } from './CtaButtons.jsx'
+import { OFFER, TELEGRAM } from '../config.js'
 
 export default function BottomCta() {
   return (
@@ -12,7 +12,7 @@ export default function BottomCta() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Rejoindre le VIP
+        S’abonner — {OFFER.short}
         <span aria-hidden="true">→</span>
       </a>
     </aside>

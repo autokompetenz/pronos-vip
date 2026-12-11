@@ -19,34 +19,31 @@ export const ICON_512 = '/images/icon-512.png'
 export const TELEGRAM_URL = 'https://t.me/pronosfifa_bet'
 export const PHONE = '+1 (971) 865-9629'
 
+/* FAQ visible sur la page abonnement et reprise en JSON-LD. */
 export const FAQ = [
   {
-    q: 'Faut-il un dépôt important pour commencer ?',
-    a: 'Non, vous pouvez démarrer dès 10 000 FCFA selon l’objectif choisi.',
+    q: 'Garantissez-vous des gains ?',
+    a: 'Non. Aucun service sérieux ne peut garantir un résultat sportif. Nous fournissons des analyses et une méthode de mise ; la décision de parier, et le risque de perte, restent ceux de l’abonné.',
   },
   {
-    q: 'La commission s’applique-t-elle en cas de perte ?',
-    a: 'Absolument pas. La commission de 25 % est prélevée uniquement sur les bénéfices nets générés.',
+    q: 'Dois-je vous confier mon compte ou déposer de l’argent chez vous ?',
+    a: 'Non, jamais. Vous pariez sur votre propre compte, avec votre argent. Nous ne demandons ni identifiants, ni dépôt, ni accès à votre compte de pari.',
   },
   {
-    q: 'Quand et comment puis-je retirer mes gains ?',
-    a: 'Dès que l’objectif est complété, vous retirez vous-même vos gains en 5 à 10 minutes via Mobile Money.',
+    q: 'Que comprend l’abonnement à 10 000 FCFA par mois ?',
+    a: 'Les sélections quotidiennes argumentées, la cote et la part du capital à engager, l’accès au canal Telegram privé et l’historique public des pronostics.',
   },
   {
-    q: 'Puis-je suivre l’évolution des paris ?',
-    a: 'Oui, vous conservez l’accès à votre compte et suivez l’historique des paris en direct.',
+    q: 'Puis-je résilier quand je veux ?',
+    a: 'Oui. L’abonnement est mensuel et sans engagement. La résiliation se fait sur simple demande avant la date de renouvellement ; le mois en cours n’est pas remboursé au prorata.',
   },
   {
-    q: 'Que sont les pronos VIP inclus dans le compte russe ?',
-    a: 'Ce sont des coupons et des pronos VIP envoyés chaque jour sur votre espace, en complément de l’accès aux cotes russes et à votre devise choisie.',
+    q: 'Comment payer l’abonnement ?',
+    a: 'Par Mobile Money, via le canal Telegram indiqué sur le site. Un reçu est fourni. Nous ne demandons aucun paiement en dehors de l’abonnement.',
   },
   {
-    q: 'Qu’est-ce qu’un compte FIFA ?',
-    a: 'Un compte FIFA désigne ici votre compte 1xBet russe utilisé pour suivre les pronos FIFA et placer vos paris sur ces rencontres. Il bénéficie du même encodage, du VPN intégré et des pronos VIP quotidiens.',
-  },
-  {
-    q: 'Les matchs FIFA sont-ils truqués ?',
-    a: 'Non. Aucun match n’est truqué et aucun résultat n’est garanti. Méfiez-vous des offres de « match truqué de FIFA » : il s’agit d’arnaques. Nous proposons uniquement des pronos VIP et une analyse sportive transparente, sans promesse de résultat.',
+    q: 'Faut-il un compte 1xBet russe pour suivre vos pronostics ?',
+    a: 'Non. Nos analyses ne dépendent pas d’un opérateur ni d’un pays. Vous pouvez les suivre sur le compte de pari de votre choix, dans le respect des règles qui s’y appliquent.',
   },
 ]
 
@@ -126,31 +123,25 @@ function breadcrumbs(siteUrl, items) {
   }
 }
 
-function service(siteUrl) {
-  return [
-    {
-      '@type': 'Service',
-      '@id': `${siteUrl}/#compte-russe`,
-      name: 'Compte russe 1xBet — compte 1xBet Russe',
-      serviceType: 'Création de compte de pari russe, compte FIFA pour les pronos sportifs',
-      description:
-        'Création d’un compte 1xBet Russe authentique avec encodage, VPN intégré, drapeau russe sur le profil, accès aux cotes russes, compte FIFA pour les pronos et pronos VIP quotidiens.',
-      provider: { '@id': `${siteUrl}/#organization` },
-      areaServed: 'Afrique de l’Ouest',
-      inLanguage: 'fr',
+function subscription(siteUrl) {
+  return {
+    '@type': 'Service',
+    '@id': `${siteUrl}/#abonnement-pronostics`,
+    name: 'Abonnement Pronostics VIP',
+    serviceType: 'Analyses et pronostics sportifs par abonnement',
+    description:
+      'Abonnement mensuel à des analyses sportives et pronostics argumentés. Aucune gestion de compte, aucun dépôt collecté, aucune garantie de gain.',
+    provider: { '@id': `${siteUrl}/#organization` },
+    areaServed: 'Afrique de l’Ouest',
+    inLanguage: 'fr',
+    offers: {
+      '@type': 'Offer',
+      price: '10000',
+      priceCurrency: 'XOF',
+      availability: 'https://schema.org/InStock',
+      url: `${siteUrl}/abonnement-pronostics`,
     },
-    {
-      '@type': 'Service',
-      '@id': `${siteUrl}/#gestion-de-compte`,
-      name: 'Gestion de compte 1xBet — gestion 1xbet',
-      serviceType: 'Gestion de bankroll 1xbet et sélection de pronos VIP',
-      description:
-        'Gestion de compte 1xBet et gestion 1xbet par des traders : objectif défini avec le client, pronos VIP quotidiens, suivi transparent et commission de 25 % uniquement sur les bénéfices nets.',
-      provider: { '@id': `${siteUrl}/#organization` },
-      areaServed: 'Afrique de l’Ouest',
-      inLanguage: 'fr',
-    },
-  ]
+  }
 }
 
 function faqPage() {
@@ -170,43 +161,90 @@ function faqPage() {
 
 export const ROUTES = {
   '/': {
-    label: 'Compte russe',
-    title: 'Compte 1xBet Russe : compte russe, VPN & pronos VIP',
+    label: 'Accueil',
+    title: 'Pronostics sportifs transparents, sans promesse de gains',
     description:
-      'Compte 1xBet Russe et compte russe authentique : encodage, VPN inclus, cotes russes et pronos VIP quotidiens. Gestion de compte 1xBet, retraits Mobile Money et devise au choix dès 10 000 FCFA.',
+      'Analyses sportives et pronostics argumentés par abonnement, 10 000 FCFA/mois. Vous gardez votre compte et votre argent : aucun dépôt confié, aucune garantie de gain.',
     priority: '1.0',
     changefreq: 'weekly',
-    graph: (siteUrl) => [...service(siteUrl)],
+    graph: (siteUrl) => [subscription(siteUrl)],
   },
-  '/accueil': {
-    label: 'Présentation',
-    title: 'Compte russe, compte 1xBet russe & gestion 1xbet | Présentation',
+  '/abonnement-pronostics': {
+    label: 'Abonnement pronostics',
+    title: 'Abonnement pronostics VIP — 10 000 FCFA/mois',
     description:
-      'Nos services : compte russe 1xBet encodé avec pronos VIP et compte FIFA pour les paris sur FIFA, ou gestion de compte 1xBet par nos traders. Dès 10 000 FCFA, 25 % de commission uniquement sur les gains.',
+      'Sélections quotidiennes argumentées, cote et mise conseillée, méthode de bankroll et historique public. Abonnement à 10 000 FCFA/mois, sans gestion de compte ni dépôt.',
     priority: '0.9',
     changefreq: 'weekly',
     graph: (siteUrl) => [
-      ...service(siteUrl),
-      breadcrumbs(siteUrl, [
-        { name: 'Accueil', path: '/' },
-        { name: 'Présentation' },
-      ]),
-    ],
-  },
-  '/gestion-de-compte': {
-    label: 'Gestion de compte',
-    title: 'Gestion de compte 1xBet & gestion 1xbet | 25 % sur les gains',
-    description:
-      'Gestion de compte 1xBet et gestion 1xbet par nos traders : objectif défini, pronos VIP quotidiens, retrait Mobile Money en 5 à 10 min et 25 % de commission uniquement sur les gains nets.',
-    priority: '0.9',
-    changefreq: 'weekly',
-    graph: (siteUrl) => [
+      subscription(siteUrl),
       faqPage(),
       breadcrumbs(siteUrl, [
         { name: 'Accueil', path: '/' },
-        { name: 'Gestion de compte' },
+        { name: 'Abonnement pronostics' },
       ]),
     ],
+  },
+  '/compte-russe': {
+    label: 'Guide compte russe',
+    title: 'Compte 1xBet russe : le guide pour le créer soi-même',
+    description:
+      'Comment créer et configurer un compte 1xBet russe, choisir sa devise et vérifier son identité. Guide informatif gratuit, sans vente de compte ni promesse de gain.',
+    priority: '0.8',
+    changefreq: 'monthly',
+    graph: (siteUrl) => [
+      breadcrumbs(siteUrl, [
+        { name: 'Accueil', path: '/' },
+        { name: 'Guide compte russe' },
+      ]),
+    ],
+  },
+  '/a-propos': {
+    label: 'À propos',
+    title: 'À propos : notre méthode et notre transparence',
+    description:
+      'Qui édite ce site, comment nous sélectionnons les analyses et pourquoi nous refusons la gestion de compte, les dépôts et les promesses de gains.',
+    priority: '0.6',
+    changefreq: 'monthly',
+    graph: (siteUrl) => [
+      breadcrumbs(siteUrl, [
+        { name: 'Accueil', path: '/' },
+        { name: 'À propos' },
+      ]),
+    ],
+  },
+  '/mentions-legales': {
+    label: 'Mentions légales',
+    title: 'Mentions légales',
+    description: 'Identification de l’éditeur du site et informations de publication.',
+    priority: '0.2',
+    changefreq: 'yearly',
+    graph: () => [],
+  },
+  '/confidentialite': {
+    label: 'Confidentialité',
+    title: 'Politique de confidentialité',
+    description: 'Données traitées, finalités, durées de conservation et exercice de vos droits.',
+    priority: '0.2',
+    changefreq: 'yearly',
+    graph: () => [],
+  },
+  '/cgv': {
+    label: 'CGV',
+    title: 'Conditions générales de vente',
+    description: 'Conditions de l’abonnement : prix, durée, résiliation et absence de garantie de résultat.',
+    priority: '0.2',
+    changefreq: 'yearly',
+    graph: () => [],
+  },
+  '/jeu-responsable': {
+    label: 'Jeu responsable',
+    title: 'Jeu responsable : risques et prévention',
+    description:
+      'Les paris sportifs comportent des risques de perte et d’addiction. Règles simples, signaux d’alerte et ressources d’aide.',
+    priority: '0.3',
+    changefreq: 'yearly',
+    graph: () => [],
   },
 }
 
@@ -239,8 +277,7 @@ export function buildHead(path, siteUrl) {
     canonical,
     robots: route.robots || 'index, follow, max-image-preview:large, max-snippet:-1',
     image,
-    imageAlt:
-      'COMPTE 1XBET RUSSE — compte 1xBet Russe, gestion de compte VIP et pronos VIP',
+    imageAlt: 'COMPTE 1XBET RUSSE — analyses sportives et pronostics par abonnement',
     siteName: SITE_NAME,
     locale: LOCALE,
     type: routePath === '/' ? 'website' : 'article',

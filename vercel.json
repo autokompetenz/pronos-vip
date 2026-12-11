@@ -9,7 +9,17 @@
   },
   "redirects": [
     {
-      "source": "/compte-russe",
+      "source": "/gestion-de-compte",
+      "destination": "/abonnement-pronostics",
+      "permanent": true
+    },
+    {
+      "source": "/gestion-de-compte/:path*",
+      "destination": "/abonnement-pronostics",
+      "permanent": true
+    },
+    {
+      "source": "/accueil",
       "destination": "/",
       "permanent": true
     }

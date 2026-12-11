@@ -4,18 +4,18 @@ import { Link } from 'react-router-dom'
 const LINKS = [
   {
     to: '/',
-    title: 'Compte 1xBet Russe',
-    text: 'Encodage, VPN inclus et cotes russes exclusives.',
+    title: 'Accueil',
+    text: 'Analyses sportives transparentes, sans promesse de gains.',
   },
   {
-    to: '/gestion-de-compte',
-    title: 'Gestion de compte',
-    text: 'Nos traders gèrent votre bankroll, 25 % uniquement sur les gains.',
+    to: '/abonnement-pronostics',
+    title: 'Abonnement',
+    text: 'Pronostics VIP à 10 000 FCFA/mois, sans gestion de compte.',
   },
   {
-    to: '/accueil',
-    title: 'Présentation',
-    text: 'Les deux services en un coup d’œil.',
+    to: '/compte-russe',
+    title: 'Guide compte russe',
+    text: 'Créer et configurer votre compte vous-même, en évitant les arnaques.',
   },
 ]
 
